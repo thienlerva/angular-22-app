@@ -1,0 +1,16 @@
+<p>greeting works!</p>
+<p>{{ message() }}</p>
+<h3>Todos List</h3>
+
+@if (!todoItems().length) {
+  <p>Loading...</p>
+}
+
+<ul class="todos">
+  @for (todo of todoItems(); track todo.id) {
+    <li class="todos__item">
+      <input type="checkbox" [checked]="todo.completed" />
+      <h4>{{ todo.title | uppercase }}</h4>
+    </li>
+  }
+</ul>
